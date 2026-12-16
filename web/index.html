@@ -122,10 +122,11 @@ input.nm{width:100%;font:16px var(--ru);padding:10px;border-radius:10px;border:2
 {
 // ================= сохранение =================
 const KEY='kitman_v1';
-const DEF={sound:true,music:true,ctrl:'both',name:'Игрок',coins:0,hi:0,maxLevel:1,skin:'kit',skins:{kit:1},up:{bomb:0,range:0,shield:0,life:0},ach:{},scores:[],stats:{kills:0,blocks:0,bombs:0,items:0,bosses:0,deaths:0,levels:0},run:null};
+const DEF={sound:true,music:true,ctrl:'both',name:'Игрок',coins:0,hi:0,maxLevel:1,skin:'kit',skins:{kit:1,white:1},up:{bomb:0,range:0,shield:0,life:0},ach:{},scores:[],stats:{kills:0,blocks:0,bombs:0,items:0,bosses:0,deaths:0,levels:0},run:null};
 let S;
 try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=JSON.parse(JSON.stringify(DEF))}
 for(const k of ['up','stats','skins','ach'])S[k]=Object.assign({},DEF[k],S[k]||{});
+S.skins.white=1;
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const errs=[];const logErr=m=>{errs.push(new Date().toLocaleTimeString('ru-RU')+' '+m);if(errs.length>40)errs.shift()};
 addEventListener('error',e=>logErr((e.message||'ошибка')+' :'+e.lineno));
@@ -159,7 +160,8 @@ const ETYPES={
 const POOLS=[['slime','mush','beetle','hedge'],['slime','bat','beetle','hunter','ghost','armor'],['snow','bat','hedge','hunter','armor'],['wisp','bat','hunter','scorp','armor'],['scorp','beetle','hunter','ghost','armor'],['drone','hunter','ghost','armor','wisp']];
 const ITEMS={range:{n:'Огонь +1',c:'#ff6a1f'},bombs:{n:'Динамит +1',c:'#d8261c'},speed:{n:'Скорость',c:'#3fa9ff'},bombpass:{n:'Сквозь динамит',c:'#9b6bff'},blockpass:{n:'Сквозь блоки',c:'#8a5a2b'},pierce:{n:'Мегавзрыв',c:'#ffcf3f'},shield:{n:'Щит',c:'#3fe0d0'},life:{n:'Жизнь +1',c:'#ff4f9a'},throw:{n:'Бросок',c:'#5ee87a'},kick:{n:'Пинок',c:'#ff9f3d'}};
 const BOSSES={10:'Король Слизней',20:'Каменный Голем',30:'Тёмный Голем',40:'Снежный Йети',50:'Ледяной Владыка',60:'Огненный Дракон',70:'Песчаный Червь',80:'Король Червей',90:'Мега-Дрон',100:'Повелитель Хаоса'};
-const SKINS={kit:{n:'KITMAN',fur:'#f4f1ea',fur2:'#d8d2c6',helm:'#2f7bff',helm2:'#1b4fb8',eye:'#3a8a3a',cost:0,how:'с самого начала'},
+const SKINS={kit:{n:'KITMAN',fur:'#4f8dff',fur2:'#2f62c8',helm:'#f39a3a',helm2:'#c96a1e',eye:'#ffcf3f',stripes:'#ff8a2a',patch:'#ff9a3d',cost:0,how:'с самого начала'},
+ white:{n:'Белый KITMAN',fur:'#f4f1ea',fur2:'#d8d2c6',helm:'#2f7bff',helm2:'#1b4fb8',eye:'#3a8a3a',cost:0},
  ryzhik:{n:'Рыжик',fur:'#f39a3a',fur2:'#d6762a',helm:'#2f7bff',helm2:'#1b4fb8',eye:'#3a9a3a',stripes:'#c65e1e',lv:11,cost:400},
  snezhka:{n:'Снежка',fur:'#ffffff',fur2:'#e8e4ee',helm:'#ff6fb5',helm2:'#d1408a',eye:'#3a6ad8',bow:1,lv:21,cost:500},
  pushok:{n:'Пушок',fur:'#a8adb5',fur2:'#868b93',helm:'#e8322a',helm2:'#a81e18',eye:'#d8a020',lv:31,cost:600},
@@ -254,6 +256,7 @@ function drawCat(c,cx,cy,dir,frame,skin,o){
   R(c,x+2,y,3,3,fur);R(c,x+11,y,3,3,fur);R(c,x+3,y+1,1,1,'#ff9fb5');R(c,x+12,y+1,1,1,'#ff9fb5');
   if(s.stripes){R(c,x+6,y+3,1,2,s.stripes);R(c,x+9,y+3,1,2,s.stripes);R(c,x+2,y+6,2,1,s.stripes);R(c,x+12,y+6,2,1,s.stripes)}
   if(skin==='iskra'){R(c,x+2,y+2,5,4,'#2a2a2e');R(c,x+11,y,3,3,'#2a2a2e')}
+  if(s.patch){R(c,x+9,y+3,4,3,s.patch);R(c,x+2,y,3,3,s.patch);R(c,x+3,y+1,1,1,'#ff9fb5')}
   // каска
   R(c,x+3,y,10,3,s.helm);R(c,x+2,y+2,12,1,s.helm2);
   if(dir!=='up'){R(c,x+7,y,2,2,'#ffef9a');R(c,x+7,y,1,1,'#ffffff')}
