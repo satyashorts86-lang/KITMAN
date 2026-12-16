@@ -9,7 +9,7 @@ W=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1); X=${W%x*}; Y=${W#*x}
 adb shell input tap $((X/2)) $((Y*59/100)); sleep 4
 adb exec-out screencap -p > shots/2_game.png
 adb shell input swipe $((X*20/100)) $((Y*86/100)) $((X*20/100)) $((Y*76/100)) 1200; sleep 1
-adb shell input tap $((X*82/100)) $((Y*90/100)); sleep 1
+adb shell input tap $((X*84/100)) $((Y*93/100)); sleep 1
 adb exec-out screencap -p > shots/3_bomb.png
 adb shell input swipe $((X*20/100)) $((Y*86/100)) $((X*32/100)) $((Y*86/100)) 900; sleep 3
 adb exec-out screencap -p > shots/4_boom.png
