@@ -6,7 +6,7 @@ adb shell am start -n com.kitman.app/.MainActivity
 sleep 12
 adb exec-out screencap -p > shots/1_menu.png
 W=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1); X=${W%x*}; Y=${W#*x}
-adb shell input tap $((X/2)) $((Y*46/100)); sleep 4
+adb shell input tap $((X/2)) $((Y*52/100)); sleep 4
 adb exec-out screencap -p > shots/2_game.png
 adb shell input swipe $((X*20/100)) $((Y*86/100)) $((X*20/100)) $((Y*76/100)) 1200; sleep 1
 adb shell input tap $((X*82/100)) $((Y*90/100)); sleep 1
