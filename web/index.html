@@ -104,11 +104,11 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
  #game .hud b{font-size:min(14px,4.4vh)}
  #game #stage{grid-column:1;grid-row:1;height:100%}
  #game #cv{top:0}
- #game .ctrl{position:absolute;top:0;right:0;bottom:0;left:0;padding:0 calc(env(safe-area-inset-right,0px) + 22px) calc(env(safe-area-inset-bottom,0px) + 16px) calc(env(safe-area-inset-left,0px) + 22px);align-items:flex-end;justify-content:flex-start;pointer-events:none}
+ #game .ctrl{position:absolute;top:0;right:0;bottom:0;left:0;padding:0 calc(env(safe-area-inset-right,0px) + 12px) calc(env(safe-area-inset-bottom,0px) + 14px) calc(env(safe-area-inset-left,0px) + 12px);align-items:flex-end;justify-content:flex-start;pointer-events:none}
  #game .ctrl>*{pointer-events:auto}
- #joy,#bBomb{width:clamp(96px,34vh,150px);height:clamp(96px,34vh,150px)}
+ #joy,#bBomb{width:var(--cs,120px);height:var(--cs,120px)}
  #joy{margin-right:auto}
- #bSpec{position:absolute;width:clamp(60px,20vh,90px);height:clamp(60px,20vh,90px);right:calc(env(safe-area-inset-right,0px) + 22px + (clamp(96px,34vh,150px) - clamp(60px,20vh,90px)) / 2);bottom:calc(env(safe-area-inset-bottom,0px) + 16px + clamp(96px,34vh,150px) + 4vh)}
+ #bSpec{position:absolute;width:calc(var(--cs,120px) * .62);height:calc(var(--cs,120px) * .62);right:calc(env(safe-area-inset-right,0px) + 12px + var(--cs,120px) * .19);bottom:calc(env(safe-area-inset-bottom,0px) + 14px + var(--cs,120px) + 5vh)}
 }
 </style>
 <!-- ИГРА -->
@@ -303,7 +303,10 @@ let bgCv=null,K=2; // K — сколько экранных точек в одн
 const OL='#1b1530'; // цвет обводки
 function layout(){
   if(G&&G.map&&wantLand()!==LAND){rotG();if(bgCv)bgCv=null}
-  const side=LAND?2*(22+$('joy').offsetWidth*.45):0; // в альбомной карта заходит под края кнопок
+  let side=0;
+  if(LAND){ // кнопки по бокам подбираются так, чтобы не касаться карты
+    const W=stage.clientWidth,H=stage.clientHeight-2,f=(W-H*LW/LH)/2,M=12,GAP=16;
+    const cs=Math.max(Math.min(120,Math.max(84,H*.26)),Math.min(150,H*.38,f-M-GAP));$('game').style.setProperty('--cs',cs+'px');side=2*(M+cs+GAP)}
   const w=Math.max(50,stage.clientWidth-side),h=Math.max(50,stage.clientHeight-(LAND?2:8)),sc=Math.min(w/LW,h/LH),dpr=Math.min(2.5,window.devicePixelRatio||1);
   K=sc*dpr;cv.width=Math.round(LW*K);cv.height=Math.round(LH*K);cv.style.width=Math.floor(LW*sc)+'px';cv.style.height=Math.floor(LH*sc)+'px';
   if(G&&G.map)buildBg();
