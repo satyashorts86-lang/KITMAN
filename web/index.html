@@ -306,7 +306,7 @@ function layout(){
   let side=0;
   if(LAND){ // кнопки по бокам подбираются так, чтобы не касаться карты
     const W=stage.clientWidth,H=stage.clientHeight-2,f=(W-H*LW/LH)/2,M=12,GAP=16;
-    const cs=Math.max(Math.min(120,Math.max(84,H*.26)),Math.min(150,H*.38,f-M-GAP));$('game').style.setProperty('--cs',cs+'px');side=2*(M+cs+GAP)}
+    const cs=Math.max(Math.min(170,Math.max(96,H*.3)),Math.min(170,H*.38,f-M-GAP));$('game').style.setProperty('--cs',cs+'px');side=2*(M+cs+GAP)}
   const w=Math.max(50,stage.clientWidth-side),h=Math.max(50,stage.clientHeight-(LAND?2:8)),sc=Math.min(w/LW,h/LH),dpr=Math.min(2.5,window.devicePixelRatio||1);
   K=sc*dpr;cv.width=Math.round(LW*K);cv.height=Math.round(LH*K);cv.style.width=Math.floor(LW*sc)+'px';cv.style.height=Math.floor(LH*sc)+'px';
   if(G&&G.map)buildBg();
