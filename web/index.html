@@ -97,18 +97,19 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
  .mb.p{font-size:min(22px,5.6vh)}
  #game.on{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;align-items:center;padding-left:calc(env(safe-area-inset-left,0px) + 8px);padding-right:calc(env(safe-area-inset-right,0px) + 8px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 2px)}
  #game.on{grid-template-columns:1fr;grid-template-rows:1fr}
- #game .tools{position:absolute;z-index:3;top:calc(env(safe-area-inset-top,0px) + 4px);left:calc(env(safe-area-inset-left,0px) + 8px);width:auto;flex-direction:column;align-items:stretch;padding:0}
- #game .tb{margin:0 0 min(5px,1.2vh);padding:min(4px,1vh) 8px;font-size:min(10px,3vh);box-shadow:0 1px 0 #1b1530}
- #game .hud{position:absolute;z-index:3;top:calc(env(safe-area-inset-top,0px) + 4px);right:calc(env(safe-area-inset-right,0px) + 10px);width:auto;flex-direction:column;align-items:flex-end;padding:0;font-size:min(10px,3vh)}
- #game .hud span{margin-bottom:min(3px,.6vh)}
- #game .hud b{font-size:min(14px,4.4vh)}
+ #game .tools{position:absolute;z-index:3;top:calc(env(safe-area-inset-top,0px) + 6px);left:calc(env(safe-area-inset-left,0px) + 12px);width:var(--cs,120px);flex-direction:column;align-items:stretch;padding:0}
+ #game .tb{height:calc(var(--cs,120px) * .23);margin:0 0 calc(var(--cs,120px) * .06);padding:0 4px;font-size:calc(var(--cs,120px) * .12);border-radius:calc(var(--cs,120px) * .08);box-shadow:0 3px 0 #1b1530;-webkit-text-stroke:.6px #1b1530}
+ #game .tb:last-child{margin-bottom:0}
+ #game .hud{position:absolute;z-index:3;top:calc(env(safe-area-inset-top,0px) + 6px);right:calc(env(safe-area-inset-right,0px) + 12px);width:var(--cs,120px);flex-direction:column;align-items:stretch;padding:0;font-size:calc(var(--cs,120px) * .1)}
+ #game .hud span{height:calc(var(--cs,120px) * .1833);display:flex;align-items:center;justify-content:flex-end}
+ #game .hud b{margin-left:.3em;font-size:calc(var(--cs,120px) * .16);-webkit-text-stroke:1px #1b1530}
  #game #stage{grid-column:1;grid-row:1;height:100%}
  #game #cv{top:0}
  #game .ctrl{position:absolute;top:0;right:0;bottom:0;left:0;padding:0 calc(env(safe-area-inset-right,0px) + 12px) calc(env(safe-area-inset-bottom,0px) + 14px) calc(env(safe-area-inset-left,0px) + 12px);align-items:flex-end;justify-content:flex-start;pointer-events:none}
  #game .ctrl>*{pointer-events:auto}
  #joy,#bBomb{width:var(--cs,120px);height:var(--cs,120px)}
  #joy{margin-right:auto}
- #bSpec{position:absolute;width:calc(var(--cs,120px) * .62);height:calc(var(--cs,120px) * .62);right:calc(env(safe-area-inset-right,0px) + 12px + var(--cs,120px) * .19);bottom:calc(env(safe-area-inset-bottom,0px) + 14px + var(--cs,120px) + 5vh)}
+ #bSpec{position:absolute;width:calc(var(--cs,120px) * .62);height:calc(var(--cs,120px) * .62);right:calc(env(safe-area-inset-right,0px) + 12px + var(--cs,120px) * .19);bottom:calc(env(safe-area-inset-bottom,0px) + 14px + var(--cs,120px) + 3vh)}
 }
 </style>
 <!-- ИГРА -->
@@ -306,7 +307,7 @@ function layout(){
   let side=0;
   if(LAND){ // кнопки по бокам подбираются так, чтобы не касаться карты
     const W=stage.clientWidth,H=stage.clientHeight-2,f=(W-H*LW/LH)/2,M=12,GAP=16;
-    const cs=Math.max(Math.min(170,Math.max(96,H*.3)),Math.min(170,H*.38,f-M-GAP));$('game').style.setProperty('--cs',cs+'px');side=2*(M+cs+GAP)}
+    const cs=Math.max(Math.min(170,Math.max(96,H*.3)),Math.min(170,H*.33,f-M-GAP));$('game').style.setProperty('--cs',cs+'px');side=2*(M+cs+GAP)}
   const w=Math.max(50,stage.clientWidth-side),h=Math.max(50,stage.clientHeight-(LAND?2:8)),sc=Math.min(w/LW,h/LH),dpr=Math.min(2.5,window.devicePixelRatio||1);
   K=sc*dpr;cv.width=Math.round(LW*K);cv.height=Math.round(LH*K);cv.style.width=Math.floor(LW*sc)+'px';cv.style.height=Math.floor(LH*sc)+'px';
   if(G&&G.map)buildBg();
