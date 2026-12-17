@@ -96,9 +96,12 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
  .mb{width:min(38vw,270px);font-size:min(18px,4.6vh);padding:min(10px,2.4vh) 10px;margin-bottom:min(9px,2vh)}
  .mb.p{font-size:min(22px,5.6vh)}
  #game.on{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;align-items:center;padding-left:calc(env(safe-area-inset-left,0px) + 8px);padding-right:calc(env(safe-area-inset-right,0px) + 8px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 4px)}
- #game .tools{width:auto;padding:0 8px 4px 0}
- #game .hud{padding:0 2px 4px}
+ #game .tools{width:auto;padding:0 8px 2px 0}
+ #game .tb{padding:2px 6px;font-size:9px;box-shadow:0 1px 0 #1b1530}
+ #game .hud{padding:0 2px 2px;font-size:9px}
+ #game .hud b{font-size:13px}
  #game #stage{grid-column:1/-1;height:100%}
+ #game #cv{top:0}
  #game .ctrl{position:absolute;top:0;right:0;bottom:0;left:0;padding:0 calc(env(safe-area-inset-right,0px) + 22px) calc(env(safe-area-inset-bottom,0px) + 16px) calc(env(safe-area-inset-left,0px) + 22px);align-items:flex-end;justify-content:flex-start;pointer-events:none}
  #game .ctrl>*{pointer-events:auto}
  #joy,#bBomb{width:clamp(96px,34vh,150px);height:clamp(96px,34vh,150px)}
@@ -283,8 +286,8 @@ let bgCv=null,K=2; // K — сколько экранных точек в одн
 const OL='#1b1530'; // цвет обводки
 function layout(){
   if(G&&G.map&&wantLand()!==LAND){rotG();if(bgCv)bgCv=null}
-  const side=LAND?2*($('joy').offsetWidth+26):0;
-  const w=Math.max(50,stage.clientWidth-side),h=Math.max(50,stage.clientHeight-8),sc=Math.min(w/LW,h/LH),dpr=Math.min(2.5,window.devicePixelRatio||1);
+  const side=LAND?2*($('joy').offsetWidth+30):0;
+  const w=Math.max(50,stage.clientWidth-side),h=Math.max(50,stage.clientHeight-(LAND?4:8)),sc=Math.min(w/LW,h/LH),dpr=Math.min(2.5,window.devicePixelRatio||1);
   K=sc*dpr;cv.width=Math.round(LW*K);cv.height=Math.round(LH*K);cv.style.width=Math.floor(LW*sc)+'px';cv.style.height=Math.floor(LH*sc)+'px';
   if(G&&G.map)buildBg();
 }
